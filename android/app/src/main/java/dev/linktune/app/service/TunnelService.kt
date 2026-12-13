@@ -113,9 +113,10 @@ class TunnelService : VpnService() {
 
         fun close() {
             workers.shutdownNow()
-            resolver.close()
             reader.interrupt()
             runCatching { pfd.close() }
+            // TLS shutdown can write a close_notify. The service scope is cancelled in onDestroy.
+            app.appScope.launch(Dispatchers.IO) { resolver.close() }
         }
 
         private fun readPackets() {

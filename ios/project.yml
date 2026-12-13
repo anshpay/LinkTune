@@ -1,0 +1,110 @@
+name: LinkTune
+options:
+  bundleIdPrefix: dev.linktune.ios
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+
+targets:
+  LinkTuneFree:
+    type: application
+    platform: iOS
+    sources:
+      - path: LinkTune
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: LinkTune
+        PRODUCT_BUNDLE_IDENTIFIER: dev.linktune.ios
+        INFOPLIST_FILE: LinkTune/Info.plist
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "LINKTUNE_FREE_SIDELOAD"
+    dependencies:
+      - target: SafariBlocker
+        embed: true
+
+  SafariBlocker:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SafariBlocker
+    settings:
+      base:
+        PRODUCT_NAME: SafariBlocker
+        PRODUCT_BUNDLE_IDENTIFIER: dev.linktune.ios.safari-blocker
+        INFOPLIST_FILE: SafariBlocker/Info.plist
+        SKIP_INSTALL: YES
+
+  LinkTuneVPN:
+    type: application
+    platform: iOS
+    sources:
+      - path: LinkTune
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: LinkTune
+        PRODUCT_BUNDLE_IDENTIFIER: dev.linktune.ios.vpn
+        INFOPLIST_FILE: LinkTune/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LinkTune/LinkTuneVPN.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "LINKTUNE_FULL_VPN"
+    dependencies:
+      - target: SafariBlockerVPN
+        embed: true
+      - target: TunnelProvider
+        embed: true
+
+  SafariBlockerVPN:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SafariBlocker
+    settings:
+      base:
+        PRODUCT_NAME: SafariBlocker
+        PRODUCT_BUNDLE_IDENTIFIER: dev.linktune.ios.vpn.safari-blocker
+        INFOPLIST_FILE: SafariBlocker/Info.plist
+        SKIP_INSTALL: YES
+
+  TunnelProvider:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TunnelProvider
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared/RuleStore.swift
+      - path: Shared/DefaultRules.swift
+      - path: Shared/DnsWireCodec.swift
+    settings:
+      base:
+        PRODUCT_NAME: TunnelProvider
+        PRODUCT_BUNDLE_IDENTIFIER: dev.linktune.ios.vpn.tunnel
+        INFOPLIST_FILE: TunnelProvider/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TunnelProvider/TunnelProvider.entitlements
+        SKIP_INSTALL: YES
+
+schemes:
+  LinkTuneFree:
+    build:
+      targets:
+        LinkTuneFree: all
+  LinkTuneVPN:
+    build:
+      targets:
+        LinkTuneVPN: all

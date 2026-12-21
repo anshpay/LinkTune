@@ -10,7 +10,7 @@
 
 - [ ] Android app (`android/`)
 - [ ] iOS app & DNS profile (`ios/`)
-- [ ] Scripts & CI (`scripts/`, `.github/`)
+- [ ] CI (`.github/`)
 - [ ] Docs (`AGENTS.md`, `README.md`)
 
 ## Verification (Before / After Proof)

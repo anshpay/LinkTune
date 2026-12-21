@@ -5,7 +5,6 @@ Local DNS-based ad and tracker blocker for Android (local VPN slot, no root/CA) 
 ## Layout
 - `android/` — Gradle Android app (JDK 17, Android SDK 35).
 - `ios/` — XcodeGen project (`LinkTuneFree`, `LinkTuneVPN`) and `ios/profiles/LinkTune.mobileconfig`.
-- `scripts/` — repository utility scripts.
 - `.github/workflows/` — CI and unsigned iOS archive workflows.
 
 ## Commands
